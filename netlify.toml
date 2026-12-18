@@ -1,0 +1,9 @@
+# Plain static site: no build step. Netlify serves /about from about.html.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
