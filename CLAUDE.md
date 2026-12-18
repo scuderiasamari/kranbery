@@ -1,0 +1,42 @@
+# Kranbery website
+
+Marketing site for Kranbery, Shervin Samari's small business marketing agency (Silver Lake, Los Angeles). Plain static HTML, no framework, no build step. Netlify deploys every push to `main` to https://kranbery.netlify.app.
+
+## How the code is laid out
+
+- One file per page at the root: `index.html`, `seo.html`, `local-seo.html`, `website-optimization.html`, `healthcare.html`, `services.html`, `case-study-jeiran-lashai.html`, `about.html`, `faq.html`, `book.html`. `v1/` holds older drafts that the nav doesn't link to.
+- Each page is self-contained: its CSS is in a `<style>` block in `<head>`, and most styling is inline `style=""`. Header, contact bar, nav and footer are copied into every page. A change to any of them has to be made on every page (`grep` for the old text to find each copy).
+- Links use clean URLs (`/about`, `/seo`), never `about.html`. Netlify serves both.
+- `assets/` holds `kranbery-logo-white.svg`, `kranbery-icon.svg` (favicon) and `kranbery-how-it-works.mp4` (69 s explainer, embedded on the homepage).
+- Interactivity: FAQs use native `<details>`. `book.html` (calendar) and `v1/index.html` (results tabs) have small inline scripts at the end of `<body>`.
+- Fonts: Outfit (headings, weight 300 with a `<b>` phrase in 700/800) and Inter (body), from Google Fonts.
+
+## Preview and ship
+
+- Preview: `npx serve .` then open http://localhost:3000 (it handles clean URLs). Check desktop (1440 px) and mobile (390 px).
+- Ship: commit to `main` and push. Netlify deploys in under a minute. For bigger changes, push a branch and use the Netlify deploy preview.
+
+## Locked visual style: "Pin Drop, light"
+
+The homepage (`index.html`) is the reference. Shervin approved this style on Dec 18, 2026. Carry it to the other pages when asked, without reinventing it.
+
+- Colors: red `#cc2849` (primary, buttons), maroon `#8c112e`, ink `#1D1A1B`, body text `#4A4245`, light band `#F7F5F5`, gray band `#EEEDED`, borders `#E9E4E5`, blush `#FBDDE4`, butter `#FFC94A`. Card radius 16 px, button radius 8 px.
+- Hero: light `#F7F5F5` background with a dot grid on a 3D perspective ground plane (rotated about 32°, rolling hills, dots only, no contour lines), a big red pin with a butter "#1" badge and flattened rings, small background pins in `#E3DBDD`, and a blush wave at the bottom right. Left-aligned headline, max width 762 px.
+- Case-study chart: a flat ribbon line with sharp corners at each month's value (no smoothing, shadow or highlight). Gray `#B9AEB1` before July 2026 and red `#cc2849` from July, with an arrowhead on the last month. A gray vertical line at July is labelled "Kranbery starts". Rounded monthly bars sit behind the line: `#E6DEE0` before July, `#F5C6D1` after.
+- "What we do" band: red `#cc2849` background with a white heading. White cards with solid maroon `#8c112e` headers holding simple white line drawings (Google profile, website page, page with call button). Stars are red.
+- Section labels: outlined red pill with a small turn-arrow icon.
+
+## Positioning and copy
+
+- Positioning: "Small Business Marketing Powered by AI." Kranbery is "a small business marketing agency for owner-operated companies." Some older pages still say "owner-run practices in healthcare, architecture and law". Ask Shervin before changing those.
+- Proof: Jeiran Lashai Acupuncture (Silver Lake) went from about 2 new patients from search (Jan to Jun 2026) to 12 (Jul to Nov 2026), from her booking records. Don't inflate it.
+- Contact: Los Angeles, CA · 818-555-1212 · contact@kranbery.com. The phone number may still be a placeholder, so confirm it with Shervin. So far only the homepage has these details. The other pages still show `[Phone]` and `[Email]`.
+- Writing rules (Shervin's): plain, direct sentences. Avoid "X, not Y" antithesis, "rather than"/"instead of", triplets for rhythm, em-dash asides, setup-and-payoff fragments, stacked hedges, and filler like "the reality is" or "worth noting". Say the thing, then stop.
+
+## Placeholders still open
+
+Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial / Tag Front results, Architects and Law industry pages, contract terms on `/faq`, privacy policy link. The booking form on `/book` is a mockup and sends nothing. It needs a real scheduler or a Netlify Form.
+
+## Origin
+
+These pages were exported from the "Kranbery Website (rough)" design canvas on Dec 18, 2026. The repo is now the source of truth, and the canvas is out of date.
