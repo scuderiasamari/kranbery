@@ -1,6 +1,6 @@
 # Kranbery website
 
-Plain HTML and CSS, no build step. Each page is one `.html` file at the root. Netlify deploys every push to `main`.
+Plain HTML and CSS, no build step. Each page is one `.html` file, in folders that follow the menu. Netlify deploys every push to `main`.
 
 ## Pages
 
@@ -8,11 +8,12 @@ Plain HTML and CSS, no build step. Each page is one `.html` file at the root. Ne
 |---|---|
 | `/` | `index.html` (homepage, Pin Drop style) |
 | `/services` | `services.html` |
-| `/seo` | `seo.html` |
-| `/local-seo` | `local-seo.html` |
-| `/website-optimization` | `website-optimization.html` |
-| `/healthcare` | `healthcare.html` |
-| `/case-study-jeiran-lashai` | `case-study-jeiran-lashai.html` |
+| `/services/seo-geo` | `services/seo-geo.html` |
+| `/services/local-seo` | `services/local-seo.html` |
+| `/services/websites` | `services/websites.html` |
+| `/services/brand-identity` | `services/brand-identity.html` |
+| `/industries/healthcare` | `industries/healthcare.html` |
+| `/results/jeiran-lashai` | `results/jeiran-lashai.html` |
 | `/about`, `/faq`, `/book` | `about.html`, `faq.html`, `book.html` |
 | `/v1/...` | earlier drafts of the home, SEO and healthcare pages, not linked from the nav |
 

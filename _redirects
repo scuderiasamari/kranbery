@@ -1,0 +1,11 @@
+# Old addresses (before pages moved under the menu hierarchy)
+/seo                        /services/seo-geo           301
+/website-optimization       /services/websites          301
+/local-seo                  /services/local-seo         301
+/brand-strategy             /services/brand-identity    301
+/healthcare                 /industries/healthcare      301
+/case-study-jeiran-lashai   /results/jeiran-lashai      301
+
+# Menu levels with no page of their own yet
+/industries                 /industries/healthcare      302
+/results                    /results/jeiran-lashai      302
