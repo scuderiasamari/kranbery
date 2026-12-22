@@ -2,7 +2,8 @@
 /seo                        /services/seo-geo           301
 /website-optimization       /services/websites          301
 /local-seo                  /services/local-seo         301
-/brand-strategy             /services/brand-identity    301
+/brand-strategy             /services/brand-strategy    301
+/services/brand-identity    /services/brand-strategy    301
 /healthcare                 /industries/healthcare      301
 /case-study-jeiran-lashai   /results/jeiran-lashai      301
 

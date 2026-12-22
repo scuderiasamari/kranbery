@@ -11,7 +11,7 @@ Plain HTML and CSS, no build step. Each page is one `.html` file, in folders tha
 | `/services/seo-geo` | `services/seo-geo.html` |
 | `/services/local-seo` | `services/local-seo.html` |
 | `/services/websites` | `services/websites.html` |
-| `/services/brand-identity` | `services/brand-identity.html` |
+| `/services/brand-strategy` | `services/brand-strategy.html` |
 | `/industries/healthcare` | `industries/healthcare.html` |
 | `/results/jeiran-lashai` | `results/jeiran-lashai.html` |
 | `/about`, `/faq`, `/book` | `about.html`, `faq.html`, `book.html` |
