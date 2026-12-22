@@ -13,6 +13,8 @@ Plain HTML and CSS, no build step. Each page is one `.html` file, in folders tha
 | `/services/websites` | `services/websites.html` |
 | `/services/brand-strategy` | `services/brand-strategy.html` |
 | `/industries/healthcare` | `industries/healthcare.html` |
+| `/industries/architects` | `industries/architects.html` |
+| `/industries/law-firms` | `industries/law-firms.html` |
 | `/results/jeiran-lashai` | `results/jeiran-lashai.html` |
 | `/about`, `/faq`, `/book` | `about.html`, `faq.html`, `book.html` |
 | `/v1/...` | earlier drafts of the home, SEO and healthcare pages, not linked from the nav |

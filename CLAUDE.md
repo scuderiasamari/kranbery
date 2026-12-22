@@ -4,7 +4,7 @@ Marketing site for Kranbery, Shervin Samari's small business marketing agency (S
 
 ## How the code is laid out
 
-- One file per page. Addresses follow the menu: `services/`, `industries/` and `results/` hold the pages under each menu item, and the rest sit at the root. `_redirects` sends old addresses to the new ones. Files: `index.html`, `services/seo-geo.html`, `services/local-seo.html`, `services/websites.html`, `services/brand-strategy.html`, `industries/healthcare.html`, `services.html`, `results/jeiran-lashai.html`, `about.html`, `faq.html`, `book.html`. `v1/` holds older drafts that the nav doesn't link to.
+- One file per page. Addresses follow the menu: `services/`, `industries/` and `results/` hold the pages under each menu item, and the rest sit at the root. `_redirects` sends old addresses to the new ones. Files: `index.html`, `services/seo-geo.html`, `services/local-seo.html`, `services/websites.html`, `services/brand-strategy.html`, `industries/healthcare.html`, `industries/architects.html`, `industries/law-firms.html`, `services.html`, `results/jeiran-lashai.html`, `about.html`, `faq.html`, `book.html`. `v1/` holds older drafts that the nav doesn't link to.
 - Each page is self-contained: its CSS is in a `<style>` block in `<head>`, and most styling is inline `style=""`. Header, contact bar, nav and footer are copied into every page. A change to any of them has to be made on every page (`grep` for the old text to find each copy).
 - Links use clean URLs (`/about`, `/services/seo-geo`), never `about.html`. Netlify serves both.
 - `assets/` holds `kranbery-logo-white.svg`, `kranbery-icon.svg` (favicon) and `kranbery-how-it-works.mp4` (69 s explainer, embedded on the homepage).
@@ -35,7 +35,7 @@ The homepage (`index.html`) is the reference. Shervin approved this style on Dec
 
 ## Placeholders still open
 
-Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial / Tag Front results, Architects and Law industry pages, contract terms on `/faq`, privacy policy link. The booking form on `/book` is a mockup and sends nothing. It needs a real scheduler or a Netlify Form.
+Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial / Tag Front results, contract terms on `/faq`, privacy policy link. The booking form on `/book` is a mockup and sends nothing. It needs a real scheduler or a Netlify Form.
 
 ## Origin
 
