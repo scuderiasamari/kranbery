@@ -7,7 +7,7 @@ Marketing site for Kranbery, Shervin Samari's small business marketing agency (S
 - One file per page. Addresses follow the menu: `services/`, `industries/` and `results/` hold the pages under each menu item, and the rest sit at the root. `_redirects` sends old addresses to the new ones. Files: `index.html`, `services/seo-geo.html`, `services/local-seo.html`, `services/websites.html`, `services/brand-strategy.html`, `industries/healthcare.html`, `services.html`, `results/jeiran-lashai.html`, `about.html`, `faq.html`, `book.html`. `v1/` holds older drafts that the nav doesn't link to.
 - Each page is self-contained: its CSS is in a `<style>` block in `<head>`, and most styling is inline `style=""`. Header, contact bar, nav and footer are copied into every page. A change to any of them has to be made on every page (`grep` for the old text to find each copy).
 - Links use clean URLs (`/about`, `/services/seo-geo`), never `about.html`. Netlify serves both.
-- `assets/` holds `kranbery-logo-white-red.svg`, `kranbery-icon.svg` (favicon) and `kranbery-how-it-works.mp4` (69 s explainer, embedded on the homepage).
+- `assets/` holds `kranbery-logo-white.svg`, `kranbery-icon.svg` (favicon) and `kranbery-how-it-works.mp4` (69 s explainer, embedded on the homepage).
 - Interactivity: FAQs use native `<details>`. `book.html` (calendar) and `v1/index.html` (results tabs) have small inline scripts at the end of `<body>`.
 - Fonts: Outfit (headings, weight 300 with a `<b>` phrase in 700/800) and Inter (body), from Google Fonts.
 
