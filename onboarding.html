@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client setup | Kranbery</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/kranbery-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F7F5F5;font:17px/1.55 Inter,sans-serif;color:#1D1A1B}
+a{color:#8c112e}a:hover{color:#cc2849}
+p{margin:0}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #cc2849;outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 32px}
+.top{background:#000}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}.top img{height:32px;display:block}.top a{color:#fff;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cc2849;color:#cc2849;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-weight:300;font-size:52px}h1 b{font-weight:700}h2{font-weight:300;font-size:34px}h2 b{font-weight:700}h3{font-weight:700;font-size:21px;letter-spacing:-.01em}
+.hero{padding:64px 0 40px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}.hero p{font-size:19px;color:#4A4245;max-width:680px}
+.safe{display:flex;gap:12px;align-items:flex-start;font-size:15px!important}.safe svg{flex:none;margin-top:2px;color:#cc2849}
+.sec{background:#fff;border:1px solid #E9E4E5;border-radius:16px;padding:36px;margin-bottom:20px}.sec>header{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}.sec>header p{color:#4A4245;max-width:680px}
+.num{font-size:14px;font-weight:600;color:#cc2849}
+.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tick{display:flex;gap:14px;align-items:center;border:1.5px solid #E9E4E5;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:76px}.tick:hover{border-color:#cc2849}.tick:has(:checked){border-color:#cc2849;background:#FDF4F6}.tick:has(:focus-visible){outline:2px solid #cc2849;outline-offset:2px}.tick b{display:block;font-weight:600}.tick small{display:block;font-size:14px;color:#6B6165;line-height:1.4}
+input[type=checkbox]{width:22px;height:22px;accent-color:#cc2849;flex:none;margin:0}
+.hint{font-size:15px;color:#6B6165;margin-top:14px}
+.addr{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;background:#F7F5F5;border-radius:12px;padding:14px 18px;margin-bottom:20px}.addr small{display:block;font-size:14px;color:#6B6165}.addr b{font-weight:600;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:8px;border:0;background:#cc2849;color:#fff;font-weight:700;font-size:16px;padding:0 22px;text-decoration:none}.btn:hover{background:#8c112e;color:#fff}.btn.two{background:#fff;color:#1D1A1B;border:1.5px solid #1D1A1B}.btn.two:hover{background:#F7F5F5}.btn.sm{min-height:44px;font-size:15px;padding:0 16px}.btn:disabled{opacity:.6;cursor:default}
+.acc{border:1px solid #E9E4E5;border-radius:12px;margin-bottom:12px}.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 20px}.acc>summary::-webkit-details-marker{display:none}.acc>summary h3{flex:1}.acc>summary::after{content:"+";color:#cc2849;font-size:26px;line-height:1}.acc[open]>summary::after{content:"–"}
+.tag{font-size:14px;font-weight:600;border-radius:999px;padding:4px 12px;background:#F7F5F5;color:#4A4245;white-space:nowrap}.tag.ok{background:#E4F3EB;color:#1a6640}.tag.help{background:#FFF1CC;color:#5f4300}
+.in{padding:4px 20px 22px}.in>p{color:#4A4245;margin-bottom:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:20px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr) 300px;gap:6px 14px;align-items:start}.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:#FBDDE4;color:#8c112e;display:grid;place-items:center;font:700 16px Outfit,sans-serif}.steps li>div{padding-top:4px}.steps .btn{margin-top:10px}.steps li>.scr{padding:0 0 4px}
+.scr{border:1px solid #D9CED1;border-radius:10px;overflow:hidden;font-size:13px;line-height:1.35;background:#fff;color:#4A4245}.scr>span{display:block;padding:8px 12px}.scr>span:first-child{background:#EEEDED;font-weight:600;color:#1D1A1B}.scr .hit{margin:4px 8px;padding:6px 10px;border:2px solid #cc2849;border-radius:6px;color:#1D1A1B;font-weight:600;background:#fff}.scr .box{margin:4px 8px;padding:6px 10px;border:1px solid #B9AEB1;border-radius:6px;overflow-wrap:anywhere;color:#1D1A1B}
+.draw{font-size:14px!important;color:#6B6165!important;margin:18px 0 0!important}
+.end{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px;padding-top:18px;border-top:1px solid #E9E4E5}.end label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}.fld label,.lab{font-size:15px;font-weight:600}.fld label span{font-weight:400;color:#6B6165}
+.fld input,.fld textarea,.fld select,.hrs input[type=time]{font:inherit;font-size:16px;color:#1D1A1B;background:#fff;border:1px solid #B9AEB1;border-radius:8px;padding:11px 14px;min-height:48px;width:100%}.fld textarea{min-height:96px;resize:vertical}.fld ::placeholder{color:#857a7d}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.sub{margin:30px 0 16px}.sub:first-of-type{margin-top:0}
+.loc{border:1px solid #E9E4E5;border-radius:12px;padding:18px 18px 0;margin-bottom:14px}.lnk{border:0;background:none;color:#8c112e;font-weight:600;font-size:15px;min-height:44px;padding:0;text-decoration:underline}
+.hrs{display:grid;gap:8px;margin-bottom:18px}.hrs>div{display:grid;grid-template-columns:110px 150px 24px 150px 1fr;align-items:center;gap:10px}.hrs label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.hrs i{font-style:normal;text-align:center;color:#6B6165}
+.drop{border:2px dashed #D9A9B5;border-radius:12px;padding:30px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;background:#FDF8F9}.drop.on{border-color:#cc2849;background:#FBDDE4}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:has(:focus-visible){outline:2px solid #cc2849;outline-offset:2px}.drop p{font-size:15px;color:#4A4245}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}.pic{border:1px solid #E9E4E5;border-radius:10px;overflow:hidden;font-size:13px}.pic div{aspect-ratio:4/3;background:#EEEDED;display:grid;place-items:center;color:#6B6165;text-align:center}.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic p{padding:8px 10px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pic button{padding:0 10px;font-size:14px}.pic.bad p{white-space:normal;color:#8c112e}
+.left{margin:0 0 20px;padding-left:22px;color:#4A4245}.left a{font-weight:600}
+.save{position:fixed;right:20px;bottom:20px;background:#1D1A1B;color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;z-index:9}.save.bad{background:#8c112e}
+.foot{padding:28px 0 90px;font-size:14px;color:#6B6165}
+@media (max-width:760px){.wrap{padding:0 16px}.hero{padding:40px 0 28px}h1{font-size:38px}h2{font-size:29px}.sec{padding:24px 18px}.ticks,.two2{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:34px minmax(0,1fr)}.steps .scr{grid-column:2}.in{padding:4px 14px 20px}.acc>summary{padding:10px 14px;gap:10px}.acc>summary h3{font-size:19px}.hrs>div{grid-template-columns:1fr 20px 1fr;border-bottom:1px solid #E9E4E5;padding-bottom:10px}.hrs>div b{grid-column:1/3;align-self:center}.hrs>div label{grid-column:3;grid-row:1;justify-self:end}.hrs input[type=time]{padding:11px 8px}.top a span{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><img src="/assets/kranbery-logo-white.svg" alt="Kranbery"><a href="mailto:contact@kranbery.com"><span>Questions? </span>contact@kranbery.com</a></div></div>
+<main class="wrap">
+<div class="hero"><span class="pill"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v4a4 4 0 0 0 4 4h11M15 11l4 4-4 4"/></svg>Client setup</span>
+<h1 id="hello">Opening your page</h1><p id="lead" role="status">One moment.</p>
+<p class="safe" id="safe" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Never type a password on this page. You add our email address in your own accounts, and you can remove it any time. Keep this link private, because anyone who has it can see your answers.</span></p></div>
+<div id="form" hidden>
+<section class="sec" id="s1"><header><span class="num">Step 1 of 5</span><h2>Which accounts <b>do you have?</b></h2><p>Tick each one your business uses. If you aren’t sure, leave it empty and we’ll look into it with you.</p></header><div class="ticks" id="ticks"></div></section>
+<section class="sec" id="s2"><header><span class="num">Step 2 of 5</span><h2>Give us <b>access</b></h2><p>Each account takes a few minutes. Open one, follow the steps, then tick the box at the bottom.</p></header><div class="addr"><div><small>The address to add</small><b id="email"></b></div><button class="btn two sm" type="button" data-copy>Copy address</button></div><p class="hint" id="none">Tick your accounts in step 1 and the steps for each will show here.</p><div id="accs"></div></section>
+<section class="sec" id="s3"><header><span class="num">Step 3 of 5</span><h2>About <b>your business</b></h2><p>We use these on your website, your Google profile and your listings. Everything saves as you type.</p></header><div id="basics"></div></section>
+<section class="sec" id="s4"><header><span class="num">Step 4 of 5</span><h2>Photos <b>and logo</b></h2><p>Your logo, the outside of your building, the inside, you and your team, and your work. Phone photos are fine. Please leave out anyone who hasn’t agreed to be shown.</p></header>
+<div class="drop" id="drop"><label class="btn two"><input type="file" id="file" accept="image/*,.heic,.heif" multiple>Choose photos</label><p>Or drop them here. Up to 60 pictures.</p></div><p class="hint" id="picsay" role="status"></p><div class="pics" id="pics"></div></section>
+<section class="sec" id="s5"><header><span class="num">Step 5 of 5</span><h2>Tell us <b>you’re done</b></h2><p id="sentsay"></p></header><div id="open"></div><button class="btn" type="button" id="send">Send to Kranbery</button></section>
+</div>
+<p class="foot">© 2026 Kranbery, Los Angeles, CA</p>
+</main>
+<div class="save" id="save" role="status" hidden></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); }, API = "/api/onboarding";
+  var code = location.hash.slice(1), D = null, email = "";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  // A small drawing of the screen: "*" marks what to press, "=" is a box to fill in.
+  var draw = function (rows) { return '<div class="scr" aria-hidden="true">' + rows.map(function (r) { var k = r[0] === "*" ? "hit" : r[0] === "=" ? "box" : ""; return "<span" + (k ? ' class="' + k + '"' : "") + ">" + esc((k ? r.slice(1) : r).replace("@", email)) + "</span>"; }).join("") + "</div>"; };
+  var step = function (t, rows, go) { return "<li><div>" + t + (go ? '<br><a class="btn two sm" target="_blank" rel="noopener noreferrer" href="' + go[0] + '">' + go[1] + "</a>" : "") + "</div>" + (rows ? draw(rows) : "") + "</li>"; };
+  var list = function (a) { return '<ol class="steps">' + a.join("") + "</ol>"; };
+
+  var ACC = {
+    gbp: { name: "Google Business Profile", what: "Your listing on Google Maps and Search", intro: "Use the Google account that manages your listing. You need to be an owner of the profile to add people.", steps: function () { return list([
+      step("Open your profile. If you have more than one location, pick one, then repeat these steps for the others.", ["Google Business Profile", "*Your business name"], ["https://business.google.com/locations", "Open Business Profile"]),
+      step("Select the three dots, then <b>Business Profile settings</b>, then <b>People and access</b>.", ["Business Profile settings", "*People and access", "Advanced settings"]),
+      step("Select <b>Add</b>, paste our address, choose <b>Manager</b>, and select <b>Invite</b>.", ["Add people", "=@", "Access: Manager", "*Invite"])]); } },
+    gsc: { name: "Google Search Console", what: "Shows what people search to find your site", intro: "You need to be an owner of the property to add people.", steps: function () { return list([
+      step("Open Search Console and choose your website at the top left.", ["Search Console", "*yourwebsite.com"], ["https://search.google.com/search-console", "Open Search Console"]),
+      step("Select <b>Settings</b>, then <b>Users and permissions</b>.", ["Settings", "Ownership verification", "*Users and permissions"]),
+      step("Select <b>Add user</b>, paste our address, set the permission to <b>Full</b>, and select <b>Add</b>.", ["Add user", "=@", "Permission: Full", "*Add"])]); } },
+    ga: { name: "Google Analytics", what: "Counts the visits to your website", intro: "You need the Administrator role to add people.", steps: function () { return list([
+      step("Open Analytics and select <b>Admin</b>, the gear at the bottom left.", ["Analytics", "Home", "Reports", "*Admin"], ["https://analytics.google.com/", "Open Analytics"]),
+      step("Under Account, select <b>Account access management</b>.", ["Account", "Account details", "*Account access management"]),
+      step("Select the plus button, then <b>Add users</b>. Paste our address, choose <b>Editor</b>, and select <b>Add</b>.", ["Add users", "=@", "Role: Editor", "*Add"])]); } },
+    ads: { name: "Google Ads", what: "The ads you pay Google for", intro: "Here we send you a request and you accept it.", steps: function (a) { return list([
+      step('Open Google Ads and select your profile picture at the top right. Your customer ID is the 10-digit number under the account name.', ["Your account", "Your business name", "*123-456-7890"], ["https://ads.google.com/", "Open Google Ads"]),
+      '<li><div class="fld" style="margin:0"><label for="ads-id">Type the customer ID here</label><input id="ads-id" data-a="ads" data-k="customer" inputmode="numeric" maxlength="14" placeholder="123-456-7890" value="' + esc(a.customer) + '"></div></li>',
+      step("Google emails you once we send the request. Open that email and accept, or in Google Ads select <b>Admin</b>, <b>Access and security</b>, <b>Managers</b>, then <b>Accept</b>.", ["Access and security", "Users   |   Managers", "Link request: Kranbery", "*Accept"])]); } , done: "I accepted the request" },
+    facebook: { name: "Facebook Page", what: "Your business page, with Instagram if it’s linked", intro: "You need full control of the Page. If your Page sits in a Meta business portfolio, tick “I’m stuck” and we’ll do it with you.", steps: function () { return list([
+      step("Open Facebook, select your profile picture, and switch to your business Page.", ["Your profiles", "You", "*Your business Page"], ["https://www.facebook.com/pages/?category=your_pages", "Open your Pages"]),
+      step("Go to <b>Settings &amp; privacy</b>, <b>Settings</b>, <b>Page setup</b>, then <b>Page access</b>.", ["Page setup", "Name", "*Page access"]),
+      step("Beside “People with Facebook access”, select <b>Add new</b>, then <b>Next</b>. Search for our address and select the result.", ["Give access", "=@", "*Next"]),
+      step("Leave full control off and select <b>Give access</b>. Facebook asks for your password on its own screen to confirm.", ["Full control: off", "*Give access"])]); } },
+    website: { name: "Website", what: "WordPress, Wix, Squarespace or another builder", intro: "", steps: function (a) {
+      var opts = [["", "Choose one"], ["wordpress", "WordPress"], ["wix", "Wix"], ["squarespace", "Squarespace"], ["person", "Someone else looks after it"], ["other", "Something else, or I’m not sure"]], p = a.platform || "";
+      return '<div class="fld"><label for="web-p">What is your website built with?</label><select id="web-p" data-a="website" data-k="platform">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === p ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div>" + (
+        p === "wordpress" ? list([
+          step("Sign in to WordPress. The address is usually your website followed by <b>/wp-admin</b>.", ["WordPress", "Posts", "Pages", "*Users"]),
+          step("Select <b>Users</b>, then <b>Add New</b>. Type <b>kranbery</b> as the username and paste our address as the email.", ["Add New User", "=kranbery", "=@"]),
+          step("Leave the box ticked that sends the new user an email. Set the role to <b>Administrator</b> and select <b>Add New User</b>.", ["Role: Administrator", "*Add New User"])])
+        : p === "wix" ? list([
+          step("Open your site’s dashboard and go to <b>Settings</b>, then <b>Roles &amp; Permissions</b>.", ["Settings", "Business info", "*Roles & Permissions"], ["https://manage.wix.com/", "Open Wix"]),
+          step("Select <b>Invite Collaborators</b> and paste our address.", ["Invite Collaborators", "=@"]),
+          step("Choose <b>Admin (Co-Owner)</b> and select <b>Send Invites</b>.", ["Admin (Co-Owner)", "*Send Invites"])])
+        : p === "squarespace" ? list([
+          step("Open your site and go to <b>Settings</b>, then <b>Permissions &amp; Ownership</b>.", ["Settings", "Site availability", "*Permissions & Ownership"], ["https://account.squarespace.com/", "Open Squarespace"]),
+          step("Select <b>Invite Contributor</b>. Type <b>Kranbery</b> as the name and paste our address.", ["Invite Contributor", "=Kranbery", "=@"]),
+          step("Turn on <b>Administrator</b> and select <b>Invite</b>.", ["Administrator: on", "*Invite"])])
+        : p === "person" ? '<div class="two2">' + field("website", "helper", "Their name", a.helper) + field("website", "helper_email", "Their email", a.helper_email, "email") + '</div><p class="hint" style="margin:0">Please let them know Kranbery will write to them.</p>'
+        : p === "other" ? field("website", "address", "Your website address, and anything you know about how it was built", a.address) + '<p class="hint" style="margin:0">We’ll look at it and send you the exact steps.</p>' : ""); } }
+  };
+  function field(a, k, label, v, type) { return '<div class="fld"><label for="' + a + "-" + k + '">' + label + '</label><input id="' + a + "-" + k + '" data-a="' + a + '" data-k="' + k + '" type="' + (type || "text") + '" value="' + esc(v) + '"></div>'; }
+  var KEYS = Object.keys(ACC), acc = function (k) { return D.accounts[k] || (D.accounts[k] = {}); }, linked = function (k) { return D.connected.indexOf(k) >= 0; };
+  var self = function (k) { return k !== "website" || /^(wordpress|wix|squarespace)$/.test(acc(k).platform || ""); }; // can the client finish this one alone?
+  var settled = function (k) { var a = acc(k); return linked(k) || a.done || (k === "website" && ((a.platform === "person" && a.helper_email) || (a.platform === "other" && a.address))); };
+
+  /* ---------- saving: one request at a time, only what changed, and it keeps trying ---------- */
+  var dirty = {}, timer = 0, busy = false, wait = 0, tell = $("#save"), hide = 0;
+  function say(t, bad) { tell.textContent = t; tell.hidden = false; tell.classList.toggle("bad", !!bad); clearTimeout(hide); if (!bad) hide = setTimeout(function () { tell.hidden = true; }, 2500); }
+  function mark(group, k, v) { if (group === "sent") dirty.sent = true; else if (group === "basics") (dirty.basics = dirty.basics || {})[k] = v; else { dirty.accounts = dirty.accounts || {}; (dirty.accounts[group] = dirty.accounts[group] || {})[k] = v; } clearTimeout(timer); timer = setTimeout(flush, 700); }
+  function merge(old, next) { // what failed to save goes back under anything typed since
+    ["basics"].forEach(function (g) { if (old[g]) next[g] = Object.assign({}, old[g], next[g]); });
+    if (old.accounts) { next.accounts = next.accounts || {}; Object.keys(old.accounts).forEach(function (k) { next.accounts[k] = Object.assign({}, old.accounts[k], next.accounts[k]); }); }
+    if (old.sent) next.sent = true; return next;
+  }
+  async function flush() {
+    clearTimeout(timer);
+    if (busy) return false;
+    if (!Object.keys(dirty).length) return true;
+    var now = dirty; dirty = {}; busy = true;
+    try {
+      var r = await fetch(API, { method: "PUT", headers: { "x-link": code, "content-type": "application/json" }, body: JSON.stringify(now) });
+      if (!r.ok) throw r;
+      var b = await r.json(); if (b.sent) D.sent = b.sent; busy = false; wait = 0; say("Saved");
+      if (Object.keys(dirty).length) return flush();
+      return true;
+    } catch (e) {
+      busy = false; dirty = merge(now, dirty); wait = Math.min(wait ? wait * 2 : 3000, 30000);
+      say(e.status === 404 ? "This link was turned off. Write to contact@kranbery.com." : "Not saved yet. Trying again.", true);
+      if (e.status !== 404) timer = setTimeout(flush, wait);
+      return false;
+    }
+  }
+  addEventListener("beforeunload", function (e) { if (busy || Object.keys(dirty).length || sending) { flush(); e.preventDefault(); } });
+
+  /* ---------- steps 1 and 2 ---------- */
+  function ticks() { $("#ticks").innerHTML = KEYS.map(function (k) { return '<label class="tick"><input type="checkbox" data-has="' + k + '"' + (acc(k).has || linked(k) ? " checked" : "") + (linked(k) ? " disabled" : "") + "><span><b>" + ACC[k].name + "</b><small>" + ACC[k].what + "</small></span></label>"; }).join(""); }
+  function tag(k) { return linked(k) ? '<span class="tag ok">Connected</span>' : acc(k).stuck ? '<span class="tag help">We’ll help</span>' : settled(k) ? '<span class="tag ok">Done</span>' : '<span class="tag">To do</span>'; }
+  function inside(k) {
+    var a = acc(k), d = ACC[k];
+    if (linked(k)) return "<p style=\"margin:0\">We can see this account. Nothing more to do here.</p>";
+    var steps = d.steps(a);
+    return (d.intro ? "<p>" + d.intro + "</p>" : "") + steps + (steps.indexOf('class="scr"') > 0 ? '<p class="draw">The pictures are simple drawings. Your screen will have more on it.</p>' : "") +
+      '<div class="end">' + (self(k) ? '<label><input type="checkbox" data-a="' + k + '" data-k="done"' + (a.done ? " checked" : "") + ">" + (d.done || "I added the address") + "</label>" : "") + '<label><input type="checkbox" data-a="' + k + '" data-k="stuck"' + (a.stuck ? " checked" : "") + ">I’m stuck</label></div>" +
+      (a.stuck ? '<div class="fld" style="margin:14px 0 0"><label for="' + k + '-note">What happened? <span>(optional)</span></label><textarea id="' + k + '-note" data-a="' + k + '" data-k="note">' + esc(a.note) + "</textarea></div>" : "");
+  }
+  function accounts(openKey) {
+    var was = {}; document.querySelectorAll(".acc").forEach(function (e) { was[e.dataset.key] = e.open; });
+    var on = KEYS.filter(function (k) { return acc(k).has || linked(k); });
+    $("#none").hidden = on.length > 0;
+    $("#accs").innerHTML = on.map(function (k) { return '<details class="acc" data-key="' + k + '"' + (was[k] || openKey === k ? " open" : "") + "><summary><h3>" + ACC[k].name + "</h3>" + tag(k) + '</summary><div class="in">' + inside(k) + "</div></details>"; }).join("");
+  }
+  function refresh(k, focus) { var e = $('.acc[data-key="' + k + '"]'); if (!e) return; $(".tag", e).outerHTML = tag(k); if (focus) { $(".in", e).innerHTML = inside(k); var f = $('[data-a="' + k + '"][data-k="' + focus + '"]', e); if (f) f.focus(); } }
+
+  /* ---------- step 3 ---------- */
+  var DAYS = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]];
+  var F = function (k, label, o) { o = o || {}; var v = esc(D.basics[k]), at = 'id="b-' + k + '" data-b="' + k + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + (o.auto ? ' autocomplete="' + o.auto + '"' : ""); return '<div class="fld"><label for="b-' + k + '">' + label + (o.opt ? " <span>(optional)</span>" : "") + "</label>" + (o.big ? "<textarea " + at + ">" + v + "</textarea>" : '<input type="' + (o.type || "text") + '" ' + at + ' value="' + v + '">') + "</div>"; };
+  function basics() {
+    if (D.basics.business == null) D.basics.business = D.business;
+    if (D.basics.website == null) D.basics.website = D.website;
+    $("#basics").innerHTML = '<h3 class="sub">Who we talk to</h3><div class="two2">' + F("contact", "Your name", { auto: "name" }) + F("contact_email", "Your email", { type: "email", auto: "email" }) + F("contact_phone", "Your phone", { type: "tel", auto: "tel" }) + F("contact_how", "Best way and time to reach you", { ph: "Text, weekday mornings" }) + "</div>" +
+      '<h3 class="sub">What customers see</h3><div class="two2">' + F("business", "Business name, as it’s on your sign") + F("website", "Website") + F("public_phone", "Phone number for customers", { type: "tel" }) + F("public_email", "Email for customers", { type: "email", opt: true }) + "</div>" +
+      '<h3 class="sub">Locations</h3><div id="locs"></div><button type="button" class="lnk" data-addloc>Add another location</button>' +
+      '<h3 class="sub">Hours</h3><div class="hrs" id="hrs">' + DAYS.map(function (d) { var h = (D.basics.hours || {})[d[0]] || {}; return "<div><b class=\"lab\">" + d[1] + '</b><input type="time" data-day="' + d[0] + '" data-t="open" aria-label="' + d[1] + ' opens" value="' + esc(h.open) + '"' + (h.closed ? " disabled" : "") + '><i>to</i><input type="time" data-day="' + d[0] + '" data-t="close" aria-label="' + d[1] + ' closes" value="' + esc(h.close) + '"' + (h.closed ? " disabled" : "") + '><label><input type="checkbox" data-day="' + d[0] + '" data-t="closed"' + (h.closed ? " checked" : "") + ">Closed</label></div>"; }).join("") + '</div><button type="button" class="lnk" data-same>Use Monday’s hours through Friday</button>' + F("hours_note", "Anything to add about hours", { opt: true, ph: "By appointment only, closed on holidays" }) +
+      '<h3 class="sub">Your work</h3>' + F("services", "Your services, one on each line, most important first", { big: true }) + F("want_more", "Which services do you want more customers for?", { big: true }) + F("areas", "Cities and neighborhoods you serve", { ph: "Silver Lake, Echo Park, Los Feliz" }) + F("customers", "Who are your best customers, and why do they pick you?", { big: true }) + F("competitors", "Businesses you compete with", { opt: true }) + F("credentials", "Licenses, certifications, awards and the year you opened", { big: true, opt: true }) + F("avoid", "Anything we should never say or show", { big: true, opt: true });
+    locs();
+  }
+  function locs() { var L = D.basics.locations; if (!Array.isArray(L) || !L.length) L = D.basics.locations = [{}];
+    $("#locs").innerHTML = L.map(function (l, i) { var g = function (k, t) { return '<div class="fld"><label for="l' + i + k + '">' + t + '</label><input id="l' + i + k + '" data-l="' + i + '" data-k="' + k + '" value="' + esc(l[k]) + '"></div>'; }; return '<div class="loc">' + g("address", L.length > 1 ? "Address of location " + (i + 1) : "Street address, city, state and ZIP") + (L.length > 1 ? '<div class="two2">' + g("name", "Name of this location") + g("phone", "Its phone number") + '</div><button type="button" class="lnk" style="margin-bottom:10px" data-dropl="' + i + '">Remove location ' + (i + 1) + "</button>" : "") + "</div>"; }).join(""); }
+
+  /* ---------- step 4 ---------- */
+  var sending = 0, LIMIT = 4300000, picsay = $("#picsay");
+  function card(p) { var e = document.createElement("div"); e.className = "pic"; e.innerHTML = "<div></div><p></p>"; $("p", e).textContent = p.name; if (p.id) shown(e, p); return e; }
+  function shown(e, p) { e.dataset.id = p.id; var img = new Image(); img.alt = p.name; img.loading = "lazy"; img.onerror = function () { $("div", e).textContent = "Saved, no preview"; }; img.src = API + "/photos/" + p.id; $("div", e).replaceChildren(img); var b = document.createElement("button"); b.type = "button"; b.className = "lnk"; b.textContent = "Remove"; b.setAttribute("aria-label", "Remove " + p.name); b.onclick = function () { drop(e, p); }; e.append(b); }
+  async function drop(e, p) { var b = $("button", e); b.disabled = true; try { var r = await fetch(API + "/photos/" + p.id, { method: "DELETE", headers: { "x-link": code } }); if (!r.ok) throw 0; D.photos = D.photos.filter(function (x) { return x.id !== p.id; }); e.remove(); finish(); } catch (x) { b.disabled = false; picsay.textContent = "That photo wasn’t removed. Try again."; } }
+  // Large pictures are made smaller here, because one upload can hold about 4 MB.
+  async function fit(file) {
+    if (file.size <= LIMIT) return file;
+    var bmp; try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { throw "This browser can’t shrink that file. Save it as a JPEG under 4 MB and add it again."; }
+    for (var side = 3000; side >= 1200; side -= 600) {
+      var s = Math.min(1, side / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+      var b = await new Promise(function (r) { c.toBlob(r, "image/jpeg", 0.88); }); if (b && b.size <= LIMIT) return b;
+    }
+    throw "That picture is too large. Save a copy under 4 MB and add it again.";
+  }
+  var WHY = { 409: "You’ve reached 60 pictures. Remove one to add another.", 413: "That picture is too large. Save a copy under 4 MB and add it again.", 415: "That file isn’t a picture we can open. Use JPEG, PNG, WebP or HEIC." };
+  async function one(file) {
+    var e = card({ name: file.name }); $("div", e).textContent = "Sending"; $("#pics").append(e); sending++;
+    try {
+      var b = await fit(file), r = await fetch(API + "/photos", { method: "POST", headers: { "x-link": code, "x-name": encodeURIComponent(file.name), "content-type": "application/octet-stream" }, body: b });
+      if (!r.ok) throw WHY[r.status] || "That didn’t send. Add it again.";
+      var p = await r.json(); D.photos.push(p); $("p", e).textContent = p.name; shown(e, p);
+    } catch (x) { e.classList.add("bad"); $("div", e).textContent = "Not sent"; $("p", e).textContent = file.name + ": " + (typeof x === "string" ? x : "The connection dropped. Add it again."); }
+    sending--;
+  }
+  async function add(files) { var q = [].slice.call(files), n = q.length; if (!n) return; picsay.textContent = "Sending " + n + (n === 1 ? " picture." : " pictures."); var run = async function () { while (q.length) await one(q.shift()); }; await Promise.all([run(), run()]); picsay.textContent = D.photos.length + (D.photos.length === 1 ? " picture saved." : " pictures saved."); finish(); }
+
+  /* ---------- step 5 ---------- */
+  function finish() {
+    var L = [], b = D.basics; if (!KEYS.some(function (k) { return acc(k).has || linked(k); })) L.push(["s1", "Tick the accounts you have"]);
+    KEYS.forEach(function (k) { if (acc(k).has && !settled(k) && !acc(k).stuck) L.push(["s2", ACC[k].name + " access"]); });
+    [["contact", "Your name"], ["contact_email", "Your email"], ["public_phone", "Phone number for customers"], ["services", "Your services"]].forEach(function (f) { if (!String(b[f[0]] || "").trim()) L.push(["s3", f[1]]); });
+    if (!Object.keys(b.hours || {}).length && !b.hours_note) L.push(["s3", "Your hours"]);
+    if (!D.photos.length) L.push(["s4", "Photos and your logo"]);
+    $("#open").innerHTML = L.length ? '<p class="lab" style="margin-bottom:8px">Still open</p><ul class="left">' + L.map(function (x) { return '<li><a href="#' + x[0] + '" data-jump="' + x[0] + '">' + esc(x[1]) + "</a></li>"; }).join("") + "</ul>" : "";
+    $("#sentsay").textContent = D.sent ? "Sent " + new Date(D.sent).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ". You can still change anything on this page, and we’ll see it." : L.length ? "You can send now and finish the rest later with the same link." : "Everything is filled in. Send it and we’ll take it from here.";
+    $("#send").textContent = D.sent ? "Send again" : "Send to Kranbery";
+  }
+
+  document.addEventListener("input", function (e) {
+    var t = e.target, d = t.dataset;
+    if (d.has) { acc(d.has).has = t.checked; mark(d.has, "has", t.checked); accounts(t.checked && document.querySelectorAll(".acc").length === 0 ? d.has : ""); }
+    else if (d.a) { var v = t.type === "checkbox" ? t.checked : t.value; acc(d.a)[d.k] = v; mark(d.a, d.k, v);
+      if (d.k === "done" && v && acc(d.a).stuck) { acc(d.a).stuck = false; mark(d.a, "stuck", false); }
+      if (d.k === "stuck" && v && acc(d.a).done) { acc(d.a).done = false; mark(d.a, "done", false); }
+      refresh(d.a, /^(done|stuck|platform)$/.test(d.k) ? d.k : ""); }
+    else if (d.b) { D.basics[d.b] = t.value; mark("basics", d.b, t.value); }
+    else if (d.l) { D.basics.locations[+d.l][d.k] = t.value; mark("basics", "locations", D.basics.locations); }
+    else if (d.day) { var H = D.basics.hours = D.basics.hours || {}, h = H[d.day] = H[d.day] || {}; h[d.t] = d.t === "closed" ? t.checked : t.value;
+      if (d.t === "closed") document.querySelectorAll('input[type=time][data-day="' + d.day + '"]').forEach(function (x) { x.disabled = t.checked; });
+      mark("basics", "hours", H); }
+    else return;
+    finish();
+  });
+  document.addEventListener("click", async function (e) {
+    var t = e.target.closest("button,a"); if (!t) return; var d = t.dataset;
+    if ("copy" in d) { try { await navigator.clipboard.writeText(email); t.textContent = "Copied"; } catch (x) { var r = document.createRange(); r.selectNodeContents($("#email")); getSelection().removeAllRanges(); getSelection().addRange(r); t.textContent = "Selected, now copy it"; } setTimeout(function () { t.textContent = "Copy address"; }, 2500); }
+    else if ("addloc" in d) { D.basics.locations.push({}); locs(); $("#l" + (D.basics.locations.length - 1) + "address").focus(); }
+    else if (d.dropl) { D.basics.locations.splice(+d.dropl, 1); mark("basics", "locations", D.basics.locations); locs(); $("[data-addloc]").focus(); }
+    else if ("same" in d) { var H = D.basics.hours = D.basics.hours || {}; ["tue", "wed", "thu", "fri"].forEach(function (k) { H[k] = Object.assign({}, H.mon); }); mark("basics", "hours", H); basics(); $("[data-same]").focus(); finish(); }
+    else if (d.jump) { e.preventDefault(); $("#" + d.jump).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } // keeps the private code in the address
+    else if (t.id === "send") { t.disabled = true; t.textContent = "Sending"; mark("sent"); var ok = false; for (var i = 0; i < 40 && !ok; i++) { ok = !busy && await flush(); if (!ok) await new Promise(function (r) { setTimeout(r, 250); }); if (i > 8 && wait) break; } t.disabled = false; finish(); if (!ok) $("#sentsay").textContent = "That didn’t send. Check your connection and try again."; }
+  });
+  $("#file").addEventListener("change", function () { add(this.files); this.value = ""; });
+  var zone = $("#drop"); ["dragover", "dragleave", "drop"].forEach(function (n) { zone.addEventListener(n, function (e) { e.preventDefault(); zone.classList.toggle("on", n === "dragover"); if (n === "drop") add(e.dataTransfer.files); }); });
+
+  async function open() {
+    var bad = function (h, p) { $("#hello").textContent = h; $("#lead").textContent = p; };
+    if (!/^[\w-]{22,64}$/.test(code)) return bad("This page needs your private link", "Open the link Kranbery sent you. If part of it is missing, write to contact@kranbery.com and we’ll send it again.");
+    try {
+      var r = await fetch(API, { headers: { "x-link": code } });
+      if (r.status === 404) return bad("This link doesn’t work", "It may be incomplete, or we turned it off. Write to contact@kranbery.com and we’ll send you a new one.");
+      if (!r.ok) throw 0; D = await r.json();
+    } catch (x) { return bad("The page didn’t open", "Check your connection, then reload."); }
+    email = D.email; $("#email").textContent = email; $("#hello").innerHTML = "Let’s set up <b>" + esc(D.business) + "</b>";
+    $("#lead").textContent = "Give us access to your accounts and tell us about your business. Everything saves as you go, so you can stop and come back with the same link.";
+    ticks(); accounts(); basics(); D.photos.forEach(function (p) { $("#pics").append(card(p)); }); finish(); $("#safe").hidden = false; $("#form").hidden = false;
+  }
+  addEventListener("hashchange", function () { location.reload(); });
+  open();
+})();
+</script>
+</body>
+</html>
