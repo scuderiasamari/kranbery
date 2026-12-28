@@ -17,6 +17,7 @@ Plain HTML and CSS, no build step. Each page is one `.html` file, in folders tha
 | `/industries/law-firms` | `industries/law-firms.html` |
 | `/results/jeiran-lashai` | `results/jeiran-lashai.html` |
 | `/about`, `/faq`, `/book` | `about.html`, `faq.html`, `book.html` |
+| `/onboarding#<code>` | `onboarding.html` (private client setup page, not in the nav) |
 | `/v1/...` | earlier drafts of the home, SEO and healthcare pages, not linked from the nav |
 
 Links use clean URLs (`/about`, not `about.html`). Netlify serves them, and so does the local preview below.
@@ -38,3 +39,15 @@ Then open http://localhost:3000.
 - Phone and email in the contact bar and footer on every page except the homepage
 - Jeiran and Clesson quotes, founder photo, other client results
 - The booking form on `/book` is a mockup: it does not send anything yet
+
+## Client onboarding
+
+`/onboarding#<code>` is the private page a new client gets. It saves to `netlify/functions/onboarding.mjs`, which keeps answers and photos in Netlify Blobs. Kranbery HQ makes the links and reads the answers with its own key. Only the key's hash is in this repo. The email address clients add is set in Kranbery HQ, so it is not in this repo either.
+
+```
+npm install
+npm test                # the function, against pretend storage
+node tests/serve.mjs    # the page at http://localhost:3000, with a pretend client
+```
+
+To change the key, set `ONBOARDING_KEY_HASH` (the SHA-256 of the new key) in Netlify and put the new key in Kranbery HQ.
