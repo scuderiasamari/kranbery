@@ -41,3 +41,7 @@ Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial 
 ## Origin
 
 These pages were exported from the "Kranbery Website (rough)" design canvas on Dec 18, 2026. The repo is now the source of truth, and the canvas is out of date.
+
+## Search metadata
+
+Titles, descriptions, canonical tags, schema, `sitemap.xml` and `robots.txt` come from `../tools/seo-meta.py` (outside this repo). Edit that script and use it again; do not edit the `<!-- seo -->` block by hand. A new page needs an entry there. To change the domain, change `SITE` in it.
