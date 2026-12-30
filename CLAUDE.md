@@ -37,7 +37,7 @@ The homepage (`index.html`) is the reference. Shervin approved this style on Dec
 
 ## Placeholders still open
 
-Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial / Tag Front results, contract terms on `/faq`, privacy policy link. The blanks for these were removed from the pages on Dec 30, 2026, so add the sections back when the content arrives.
+Jeiran and Clesson quotes, founder photo and bio, Clesson Law / SYM Oculofacial / Tag Front results, contract terms on `/faq`. `privacy.html` is a draft Shervin has not approved yet. The blanks for these were removed from the pages on Dec 30, 2026, so add the sections back when the content arrives.
 
 ## Origin
 
