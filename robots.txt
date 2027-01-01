@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kranbery.netlify.app/sitemap.xml
+Sitemap: https://kranbery.com/sitemap.xml
