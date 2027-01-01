@@ -16,6 +16,7 @@ Marketing site for Kranbery, Shervin Samari's small business marketing agency (S
 ## Preview and ship
 
 - Preview: `npx serve .` then open http://localhost:3000 (it handles clean URLs). Check desktop (1440 px) and mobile (390 px).
+- Domain: pages name https://kranbery.com as their address. Connect it in Netlify before merging this change.
 - Ship: commit to `main` and push. Netlify deploys in under a minute. For bigger changes, push a branch and use the Netlify deploy preview.
 
 ## Locked visual style: "Pin Drop, light"
